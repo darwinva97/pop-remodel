@@ -1,0 +1,443 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const plans = [
+  {
+    months: '3 meses',
+    rate: '0% interes',
+    desde: 'desde S/. 1,400',
+    perMonth: 'S/. 467 / mes',
+    color: '#fde68a',
+    bg: '#fff8d9',
+    perks: [
+      'Sin intereses ni comisiones',
+      'Aprobacion en 24 horas',
+      'Ideal para pintura y deco',
+      'Solo DNI y boleta',
+    ],
+    featured: false,
+  },
+  {
+    months: '12 meses',
+    rate: '12% TEA',
+    desde: 'desde S/. 4,200',
+    perMonth: 'desde S/. 380 / mes',
+    color: '#ff9bb9',
+    bg: '#fff0f6',
+    perks: [
+      'El mas elegido por parejas',
+      'Aprobacion en 48 horas',
+      'Cubre cocina o baño completos',
+      'Sin penalidad por pago adelantado',
+      'Asesoria financiera incluida',
+    ],
+    featured: true,
+  },
+  {
+    months: '24 meses',
+    rate: '18% TEA',
+    desde: 'desde S/. 9,800',
+    perMonth: 'desde S/. 220 / mes',
+    color: '#7dd3c0',
+    bg: '#effaf6',
+    perks: [
+      'Maxima flexibilidad mensual',
+      'Aprobacion en 48-72 horas',
+      'Cubre depa entero',
+      'Reestructuracion disponible',
+    ],
+    featured: false,
+  },
+];
+
+const faqs = [
+  {
+    q: '¿Cuanto puedo financiar?',
+    a: 'Desde S/. 1,400 hasta S/. 60,000. Para montos mayores hacemos una evaluacion personalizada con nuestra financiera aliada.',
+  },
+  {
+    q: '¿Que documentos necesito?',
+    a: 'DNI vigente, ultimas 3 boletas de pago (si eres dependiente) o ultimas 3 declaraciones de impuestos (si eres independiente), y comprobante de domicilio.',
+  },
+  {
+    q: '¿Tengo que pagar inicial?',
+    a: 'No es obligatoria. Si decides aportar inicial bajamos la cuota mensual proporcionalmente. Tu eliges.',
+  },
+  {
+    q: '¿Que pasa si quiero adelantar cuotas?',
+    a: 'Puedes adelantar o cancelar el saldo cuando quieras, sin penalidades. Recalculamos los intereses no devengados.',
+  },
+  {
+    q: '¿Aprueban a independientes y freelancers?',
+    a: 'Si. Solo necesitamos ver consistencia de ingresos en los ultimos 6 meses (boletas, recibos por honorarios o movimientos bancarios).',
+  },
+  {
+    q: '¿Cuando empieza la obra?',
+    a: 'En cuanto se firma el contrato y se aprueba el credito iniciamos materiales y agenda. Tipicamente arrancamos entre 5 y 10 dias despues.',
+  },
+  {
+    q: '¿Hay algun costo oculto?',
+    a: 'No. El presupuesto que firmas es el que pagas. Si surge algo extra (por estado real del depa) lo conversamos antes de cualquier cobro.',
+  },
+];
+---
+<Layout
+  title="Financiamiento — Pop Remodel"
+  description="Remodela tu depa y paga en cuotas de 3, 12 o 24 meses. Tasas claras, sin inicial obligatoria y aprobacion en 48h."
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="section-eyebrow">Pago a credito</span>
+      <h1>Remodela hoy, paga <em>chiquito</em>.</h1>
+      <p class="lead">
+        Sabemos que tu primer depa ya fue un gran esfuerzo. Por eso armamos planes flexibles
+        para que la remodelacion no espere ni te descuadre.
+      </p>
+      <div class="head-bullets">
+        <span class="head-bullet"><span class="hb-dot" style="background:var(--pink)"></span> Aprobacion en 48 h</span>
+        <span class="head-bullet"><span class="hb-dot" style="background:var(--yellow)"></span> 0% inicial obligatorio</span>
+        <span class="head-bullet"><span class="hb-dot" style="background:var(--teal)"></span> Sin penalidad por adelanto</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="plans">
+    <div class="container">
+      <div class="plans-grid">
+        {plans.map((p) => (
+          <article class={`plan ${p.featured ? 'plan--featured' : ''}`} style={`--bg:${p.bg}; --accent:${p.color}`}>
+            {p.featured && (
+              <span class="plan-badge sticker sticker--rot-strong">¡La favorita!</span>
+            )}
+            <span class="plan-months">{p.months}</span>
+            <p class="plan-rate">{p.rate}</p>
+            <p class="plan-from">{p.desde}</p>
+            <p class="plan-per">{p.perMonth}</p>
+            <ul class="plan-perks">
+              {p.perks.map((perk) => <li>{perk}</li>)}
+            </ul>
+            <a href="/contacto" class={p.featured ? 'btn btn-primary' : 'btn btn-secondary'}>
+              Quiero este plan
+            </a>
+          </article>
+        ))}
+      </div>
+      <p class="plans-note">
+        * Tasas referenciales 2026. La tasa final depende de la evaluacion crediticia y del monto.
+        Sin penalidades por pago adelantado. Calculos mensuales basados en monto base de cada plan.
+      </p>
+    </div>
+  </section>
+
+  <section class="requisitos">
+    <div class="container">
+      <div class="req-grid">
+        <div class="req-text">
+          <span class="section-eyebrow">Requisitos</span>
+          <h2>Que necesitas para postular.</h2>
+          <p>
+            Nada de tramites eternos. La idea es que llegues con tu cotizacion firmada y en
+            48 horas tengas respuesta. Esto es lo que pedimos.
+          </p>
+          <a href="/contacto" class="btn btn-primary">Hablar con un asesor</a>
+        </div>
+        <div class="req-card">
+          <ul class="req-list">
+            <li>
+              <span class="req-num">1</span>
+              <div><strong>DNI vigente</strong><span>Ambas caras, sin recortes.</span></div>
+            </li>
+            <li>
+              <span class="req-num">2</span>
+              <div><strong>3 boletas de pago</strong><span>O recibos por honorarios si eres independiente.</span></div>
+            </li>
+            <li>
+              <span class="req-num">3</span>
+              <div><strong>Comprobante de domicilio</strong><span>Recibo de luz, agua o internet.</span></div>
+            </li>
+            <li>
+              <span class="req-num">4</span>
+              <div><strong>Edad 21 - 70 años</strong><span>Y al menos 6 meses con ingresos consistentes.</span></div>
+            </li>
+            <li>
+              <span class="req-num">5</span>
+              <div><strong>Cotizacion Pop Remodel</strong><span>Te la armamos sin costo en 5 dias.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faqs">
+    <div class="container">
+      <div class="faqs-head">
+        <span class="section-eyebrow">FAQs</span>
+        <h2>Las dudas mas comunes.</h2>
+      </div>
+      <div class="faqs-list">
+        {faqs.map((f, i) => (
+          <details class="faq" open={i === 0}>
+            <summary>
+              <span>{f.q}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container">
+      <div class="cta-card">
+        <h2>¿Necesitas hablarlo con alguien?</h2>
+        <p>Nuestro equipo te explica las opciones sin compromiso. Tomate un cafe con nosotras.</p>
+        <div class="cta-actions">
+          <a href="/contacto" class="btn btn-primary">Agendar llamada</a>
+          <a href="/servicios" class="btn btn-ghost">Ver servicios</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head { padding-top: 64px; padding-bottom: 24px; }
+  .page-head h1 em { color: var(--pop); font-style: italic; }
+  .page-head .lead { font-size: 1.15rem; max-width: 620px; }
+  .head-bullets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 22px;
+    font-size: 0.95rem;
+  }
+  .head-bullet {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--slate);
+  }
+  .hb-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+    align-items: stretch;
+  }
+  .plan {
+    background: var(--bg);
+    border-radius: var(--radius-card-lg);
+    padding: 30px;
+    box-shadow: var(--shadow-soft);
+    border: 2px solid transparent;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .plan:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+  .plan--featured {
+    background: linear-gradient(160deg, #fff 0%, #fff0f6 100%);
+    box-shadow: var(--shadow-pop), 0 0 0 3px var(--pop);
+    transform: scale(1.03);
+  }
+  .plan--featured:hover { transform: scale(1.04) translateY(-4px); }
+  .plan-badge {
+    position: absolute;
+    top: -16px;
+    right: 18px;
+    background: var(--pop);
+    color: white;
+  }
+  .plan-months {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    padding: 6px 16px;
+    border-radius: var(--pill);
+    font-weight: 600;
+    font-size: 0.85rem;
+    align-self: flex-start;
+    margin-bottom: 16px;
+  }
+  .plan-rate {
+    font-family: 'Fraunces', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    margin: 0 0 4px;
+    color: var(--navy);
+    font-variation-settings: "opsz" 144;
+    line-height: 1;
+  }
+  .plan--featured .plan-rate { color: var(--pop); }
+  .plan-from {
+    margin: 6px 0 0;
+    color: var(--slate);
+    font-size: 0.95rem;
+  }
+  .plan-per {
+    margin: 4px 0 22px;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 1.1rem;
+  }
+  .plan-perks {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+    display: grid;
+    gap: 10px;
+    flex: 1;
+  }
+  .plan-perks li {
+    position: relative;
+    padding-left: 26px;
+    font-size: 0.95rem;
+    color: var(--slate);
+  }
+  .plan-perks li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 4px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .plan-perks li::after {
+    content: '✓';
+    position: absolute;
+    left: 4px; top: 2px;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .plans-note {
+    margin-top: 24px;
+    font-size: 0.85rem;
+    color: var(--slate);
+    text-align: center;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Requisitos */
+  .req-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .req-card {
+    background: white;
+    border-radius: var(--radius-card-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-soft);
+  }
+  .req-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .req-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .req-num {
+    background: var(--pop);
+    color: white;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-pop);
+  }
+  .req-list li:nth-child(2) .req-num { background: var(--yellow); color: var(--navy); }
+  .req-list li:nth-child(3) .req-num { background: var(--teal); color: var(--navy); }
+  .req-list li:nth-child(4) .req-num { background: var(--lavender); color: var(--navy); }
+  .req-list li:nth-child(5) .req-num { background: var(--navy); color: white; }
+  .req-list strong { display: block; color: var(--navy); margin-bottom: 2px; }
+  .req-list span { color: var(--slate); font-size: 0.92rem; }
+
+  @media (max-width: 800px) { .req-grid { grid-template-columns: 1fr; } }
+
+  /* FAQs */
+  .faqs-head { text-align: center; margin-bottom: 32px; }
+  .faqs-list {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    gap: 14px;
+  }
+  .faq {
+    background: white;
+    border-radius: 22px;
+    padding: 4px 24px;
+    box-shadow: var(--shadow-soft);
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+  .faq:hover { border-color: #ffe1ec; }
+  .faq summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 1.05rem;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq-icon {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--pop);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .faq[open] .faq-icon { transform: rotate(45deg); }
+  .faq p {
+    margin: 0 0 18px;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+
+  /* Final CTA */
+  .cta-card {
+    background: white;
+    border-radius: var(--radius-card-lg);
+    padding: 56px 36px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    border: 2px dashed #ffe1ec;
+  }
+  .cta-card h2 em { color: var(--pop); font-style: italic; }
+  .cta-card p { max-width: 540px; margin: 0 auto 22px; }
+  .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+</style>

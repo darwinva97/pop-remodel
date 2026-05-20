@@ -1,0 +1,618 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    emoji: '🍳',
+    title: 'Cocina total',
+    desc: 'Muebles a medida, mesones de cuarzo y ese mood pinterest que tanto buscas.',
+    color: '#ff9bb9',
+    bg: '#fff0f6',
+    href: '/servicios#cocina',
+  },
+  {
+    emoji: '🛋️',
+    title: 'Sala lounge',
+    desc: 'Pisos, paredes, iluminacion y muebles pensados para chill y zoom calls.',
+    color: '#7dd3c0',
+    bg: '#effaf6',
+    href: '/servicios#sala',
+  },
+  {
+    emoji: '💻',
+    title: 'Home office',
+    desc: 'Tu rincon productivo con buena luz, acustica y un look que enamora.',
+    color: '#c7b8ea',
+    bg: '#f5f1fb',
+    href: '/servicios#office',
+  },
+];
+
+const stats = [
+  { value: '+120', label: 'depas remodelados' },
+  { value: '24m', label: 'plan de pago maximo' },
+  { value: '4.9★', label: 'satisfaccion clientes' },
+  { value: '21 dias', label: 'promedio por proyecto' },
+];
+---
+<Layout
+  title="Pop Remodel — Remodela tu depa con color y plan a 24 meses"
+  description="Remodelacion juvenil y fresca para departamentos, primeras viviendas y home office en Lima. Pagas a credito hasta en 24 cuotas."
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="section-eyebrow">Pop Remodel · Lima 2026</span>
+        <h1>
+          Tu depa, pero<br/>
+          <em class="hero-em">con personalidad.</em>
+        </h1>
+        <p class="hero-lead">
+          Remodelamos primeras viviendas, depas pequeños y home offices con un estilo fresco,
+          pastel y muy bien terminado. Diseño + obra + acompañamiento — y si quieres, pagas a credito.
+        </p>
+        <div class="hero-ctas">
+          <a href="/contacto" class="btn btn-primary">Cotizar mi depa</a>
+          <a href="/proyectos" class="btn btn-ghost">Ver proyectos →</a>
+        </div>
+        <div class="hero-meta">
+          <span class="dot dot-pink"></span> Cotizacion gratis
+          <span class="dot dot-yellow"></span> 0% inicial
+          <span class="dot dot-teal"></span> Garantia 1 año
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-sticker">
+          <span class="sticker sticker--rot-strong">¡Hasta 24 meses!</span>
+        </div>
+        <div class="hero-frame">
+          <div class="frame-tape"></div>
+          <div class="frame-content">
+            <div class="room-mock">
+              <div class="room-wall" style="background: linear-gradient(180deg, #ffe0ec 0%, #ffd2e1 100%)"></div>
+              <div class="room-floor" style="background: linear-gradient(180deg, #f1d9b3 0%, #e8c894 100%)"></div>
+              <div class="room-window"></div>
+              <div class="room-art" style="background: #c7b8ea"></div>
+              <div class="room-art-2" style="background: #fde68a"></div>
+              <div class="room-plant"></div>
+              <div class="room-sofa"></div>
+              <div class="room-pillow" style="background:#ec4899"></div>
+              <div class="room-pillow room-pillow--2" style="background:#7dd3c0"></div>
+              <div class="room-rug"></div>
+              <div class="room-lamp"></div>
+            </div>
+          </div>
+        </div>
+        <span class="sticker sticker--yellow sticker--rot-pos hero-sticker-2">100% diseñado en Lima</span>
+        <span class="sticker sticker--teal hero-sticker-3">+120 depas felices</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-teaser">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Que hacemos</span>
+          <h2>Servicios que <em>te van a flechar</em>.</h2>
+        </div>
+        <a href="/servicios" class="btn btn-ghost">Ver todos los servicios →</a>
+      </div>
+
+      <div class="service-grid">
+        {services.map((s) => (
+          <a href={s.href} class="service-card" style={`--card-bg:${s.bg}; --card-accent:${s.color}`}>
+            <span class="service-emoji" aria-hidden="true">{s.emoji}</span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+            <span class="service-arrow">Ver mas <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container">
+      <div class="stats-card">
+        {stats.map((s, i) => (
+          <div class="stat" style={`--i:${i}`}>
+            <p class="stat-value">{s.value}</p>
+            <p class="stat-label">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonial">
+    <div class="container">
+      <div class="testi-grid">
+        <div class="testi-art">
+          <div class="testi-blob testi-blob-1"></div>
+          <div class="testi-blob testi-blob-2"></div>
+          <div class="testi-quote-mark" aria-hidden="true">“</div>
+          <span class="sticker sticker--yellow sticker--rot-pos testi-sticker">¡Aman su nuevo depa!</span>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">
+            "Compramos nuestro primer depa en Surco y Pop Remodel lo convirtio en un lugar que de verdad
+            se siente nuestro. Nos guiaron con el credito, todo super claro y en 23 dias listos. Lo recomiendo
+            a cualquier pareja primeriza."
+          </p>
+          <div class="testi-author">
+            <div class="testi-avatar" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="56" height="56">
+                <circle cx="32" cy="32" r="32" fill="#ff9bb9"/>
+                <circle cx="32" cy="26" r="11" fill="#fef9f3"/>
+                <path d="M10 60c4-12 14-18 22-18s18 6 22 18Z" fill="#fef9f3"/>
+              </svg>
+            </div>
+            <div>
+              <p class="testi-name">Camila & Renato</p>
+              <p class="testi-meta">Depa 68 m² · Surco · 2025</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="credit-teaser">
+    <div class="container">
+      <div class="credit-card">
+        <div class="credit-text">
+          <span class="section-eyebrow" style="background:#fff;">¡Nuevo!</span>
+          <h2>Remodela hoy, paga en cuotas <em>chiquitas</em>.</h2>
+          <p>
+            Trabajamos con planes de 3, 12 y 24 meses. Sin inicial obligatoria,
+            con tasas claras y aprobacion en 48h. Tu depa cool no espera.
+          </p>
+          <div class="credit-ctas">
+            <a href="/financiamiento" class="btn btn-secondary">Ver planes a credito</a>
+            <a href="/contacto" class="btn btn-ghost" style="background:rgba(255,255,255,0.8)">Hablar con asesor</a>
+          </div>
+        </div>
+        <div class="credit-art">
+          <div class="plan-mini plan-mini-1">
+            <span class="plan-mini-tag" style="background:#fff">3 meses</span>
+            <p class="plan-mini-rate">0% interes</p>
+          </div>
+          <div class="plan-mini plan-mini-2">
+            <span class="plan-mini-tag" style="background:#fde68a">12 meses</span>
+            <p class="plan-mini-rate">desde S/. 380/mes</p>
+          </div>
+          <div class="plan-mini plan-mini-3">
+            <span class="plan-mini-tag" style="background:#7dd3c0">24 meses</span>
+            <p class="plan-mini-rate">desde S/. 220/mes</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container">
+      <div class="cta-card">
+        <h2>¿Listas, listos para <em>el upgrade</em>?</h2>
+        <p>Agendamos una visita gratuita y te enviamos un mood board en 5 dias.</p>
+        <div class="cta-actions">
+          <a href="/contacto" class="btn btn-primary">Quiero mi cotizacion</a>
+          <a href="/servicios" class="btn btn-ghost">Mira los servicios</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    padding: 60px 0 40px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero-em {
+    color: var(--pop);
+    font-style: italic;
+    font-variation-settings: "opsz" 144;
+    font-weight: 900;
+  }
+  .hero-lead {
+    font-size: 1.15rem;
+    max-width: 540px;
+    margin-bottom: 28px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.9rem;
+    color: var(--slate);
+    align-items: center;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+  .dot-pink { background: var(--pink); }
+  .dot-yellow { background: var(--yellow); }
+  .dot-teal { background: var(--teal); }
+
+  /* Hero art */
+  .hero-art {
+    position: relative;
+    aspect-ratio: 1 / 1.05;
+    max-width: 520px;
+    justify-self: center;
+    width: 100%;
+  }
+  .hero-frame {
+    position: absolute;
+    inset: 30px 10px 10px 10px;
+    background: white;
+    border-radius: var(--radius-card-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-pop), var(--shadow-soft);
+    transform: rotate(-2deg);
+  }
+  .frame-tape {
+    position: absolute;
+    width: 100px; height: 28px;
+    background: rgba(253, 230, 138, 0.85);
+    top: -14px; left: 40%;
+    border-radius: 6px;
+    transform: rotate(-6deg);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  }
+  .frame-content {
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #fef0e0;
+    position: relative;
+  }
+  .room-mock { position: absolute; inset: 0; }
+  .room-wall { position: absolute; inset: 0 0 38% 0; }
+  .room-floor { position: absolute; inset: 62% 0 0 0; }
+  .room-window {
+    position: absolute;
+    top: 12%; left: 8%;
+    width: 40%; height: 40%;
+    background: linear-gradient(180deg, #d8e9ff 0%, #f3e8ff 100%);
+    border-radius: 18px;
+    border: 4px solid #fff;
+    box-shadow: inset 0 0 0 2px #1e293b22;
+  }
+  .room-art {
+    position: absolute;
+    top: 14%; right: 12%;
+    width: 22%; height: 26%;
+    border-radius: 14px;
+    border: 4px solid #fff;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+  }
+  .room-art-2 {
+    position: absolute;
+    top: 8%; right: 38%;
+    width: 14%; height: 18%;
+    border-radius: 12px;
+    border: 4px solid #fff;
+    transform: rotate(4deg);
+  }
+  .room-plant {
+    position: absolute;
+    bottom: 14%; right: 6%;
+    width: 16%; height: 30%;
+    background: #7dd3c0;
+    border-radius: 50% 50% 30% 30%;
+    box-shadow: inset -10px 0 0 0 rgba(0,0,0,0.06);
+  }
+  .room-plant::before {
+    content: '';
+    position: absolute;
+    bottom: -6%; left: 25%;
+    width: 50%; height: 22%;
+    background: #1e293b;
+    border-radius: 6px 6px 12px 12px;
+  }
+  .room-sofa {
+    position: absolute;
+    bottom: 12%; left: 12%;
+    width: 50%; height: 22%;
+    background: #c7b8ea;
+    border-radius: 18px;
+    box-shadow: 0 8px 18px rgba(30,41,59,0.12);
+  }
+  .room-pillow {
+    position: absolute;
+    bottom: 20%; left: 18%;
+    width: 10%; aspect-ratio: 1;
+    border-radius: 12px;
+  }
+  .room-pillow--2 { left: 44%; transform: rotate(-6deg); }
+  .room-rug {
+    position: absolute;
+    bottom: 4%; left: 18%;
+    width: 60%; height: 6%;
+    background: repeating-linear-gradient(90deg, #ff9bb9 0 12px, #fde68a 12px 24px);
+    border-radius: 999px;
+    opacity: 0.85;
+  }
+  .room-lamp {
+    position: absolute;
+    bottom: 16%; right: 30%;
+    width: 6%; height: 28%;
+    background: #1e293b;
+    border-radius: 2px;
+  }
+  .room-lamp::before {
+    content: '';
+    position: absolute;
+    top: -8%; left: -120%;
+    width: 360%; height: 28%;
+    background: #fde68a;
+    border-radius: 50% 50% 14px 14px;
+  }
+
+  .hero-sticker {
+    position: absolute;
+    top: -4px;
+    right: -14px;
+    z-index: 4;
+  }
+  .hero-sticker-2 {
+    position: absolute;
+    bottom: 4%;
+    left: -16px;
+    z-index: 4;
+  }
+  .hero-sticker-3 {
+    position: absolute;
+    top: 38%;
+    right: -28px;
+    z-index: 4;
+    transform: rotate(8deg);
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-art { max-width: 420px; }
+    .hero-sticker-3 { right: -8px; }
+  }
+
+  /* Section head */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .section-head h2 em {
+    color: var(--pop);
+    font-style: italic;
+  }
+
+  /* Service grid */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  .service-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-card);
+    padding: 28px 26px 24px;
+    color: var(--navy) !important;
+    border: 2px solid transparent;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    inset: auto -30% -30% auto;
+    width: 60%;
+    aspect-ratio: 1;
+    background: var(--card-accent);
+    border-radius: 50%;
+    opacity: 0.35;
+    z-index: 0;
+  }
+  .service-card > * { position: relative; z-index: 1; }
+  .service-card:hover {
+    transform: translateY(-6px) rotate(-0.4deg);
+    border-color: var(--card-accent);
+    box-shadow: 0 28px 50px -20px rgba(30,41,59,0.2);
+  }
+  .service-emoji {
+    display: inline-block;
+    font-size: 2.4rem;
+    margin-bottom: 14px;
+    background: white;
+    padding: 12px;
+    border-radius: 20px;
+    line-height: 1;
+    box-shadow: var(--shadow-soft);
+  }
+  .service-card h3 { margin: 12px 0 8px; }
+  .service-card p { color: var(--slate); margin-bottom: 14px; }
+  .service-arrow {
+    font-weight: 600;
+    color: var(--pop);
+  }
+
+  /* Stats */
+  .stats { padding: 24px 0; }
+  .stats-card {
+    background: var(--navy);
+    color: white;
+    border-radius: var(--radius-card-lg);
+    padding: 36px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+  }
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    margin: 0;
+    color: white;
+    font-variation-settings: "opsz" 144;
+  }
+  .stat:nth-child(1) .stat-value { color: var(--pink); }
+  .stat:nth-child(2) .stat-value { color: var(--yellow); }
+  .stat:nth-child(3) .stat-value { color: var(--teal); }
+  .stat:nth-child(4) .stat-value { color: var(--lavender); }
+  .stat-label {
+    margin: 6px 0 0;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+  }
+
+  /* Testimonial */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .testi-art {
+    position: relative;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #fff0f6 0%, #f5f1fb 100%);
+    border-radius: var(--radius-card-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+  }
+  .testi-blob {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+  .testi-blob-1 {
+    width: 60%; height: 60%;
+    background: var(--pink);
+    bottom: -20%; left: -10%;
+    filter: blur(20px);
+  }
+  .testi-blob-2 {
+    width: 50%; height: 50%;
+    background: var(--lavender);
+    top: -10%; right: -10%;
+    filter: blur(24px);
+  }
+  .testi-quote-mark {
+    position: absolute;
+    font-family: 'Fraunces', serif;
+    font-size: 14rem;
+    color: white;
+    line-height: 1;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 900;
+  }
+  .testi-sticker {
+    position: absolute;
+    bottom: 16%;
+    left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+  }
+  .testi-card {
+    background: white;
+    border-radius: var(--radius-card-lg);
+    padding: 36px;
+    box-shadow: var(--shadow-pop);
+    border: 2px solid #ffe1ec;
+  }
+  .testi-text {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    color: var(--navy);
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-name { font-weight: 700; margin: 0; color: var(--navy); }
+  .testi-meta { margin: 2px 0 0; font-size: 0.9rem; color: var(--slate); }
+
+  @media (max-width: 800px) {
+    .testi-grid { grid-template-columns: 1fr; }
+    .testi-art { max-width: 360px; margin: 0 auto; }
+  }
+
+  /* Credit teaser */
+  .credit-card {
+    background: linear-gradient(135deg, #ff9bb9 0%, #c7b8ea 100%);
+    border-radius: var(--radius-card-lg);
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+    color: var(--navy);
+    box-shadow: var(--shadow-pop);
+    position: relative;
+    overflow: hidden;
+  }
+  .credit-text h2 em { color: white; font-style: italic; }
+  .credit-text h2 { color: var(--navy); }
+  .credit-text p { color: rgba(30,41,59,0.85); font-size: 1.05rem; max-width: 460px; }
+  .credit-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .credit-art {
+    display: grid;
+    gap: 14px;
+    align-self: stretch;
+  }
+  .plan-mini {
+    background: white;
+    border-radius: 22px;
+    padding: 18px 22px;
+    box-shadow: var(--shadow-soft);
+  }
+  .plan-mini-1 { transform: rotate(-2deg); }
+  .plan-mini-2 { transform: rotate(1deg); margin-left: 14px; }
+  .plan-mini-3 { transform: rotate(-1deg); }
+  .plan-mini-tag {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: var(--pill);
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+  }
+  .plan-mini-rate { font-weight: 700; color: var(--navy); margin: 0; }
+
+  @media (max-width: 800px) {
+    .credit-card { grid-template-columns: 1fr; padding: 32px 24px; }
+  }
+
+  /* Final CTA */
+  .cta-card {
+    background: white;
+    border-radius: var(--radius-card-lg);
+    padding: 56px 36px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    border: 2px dashed #ffe1ec;
+  }
+  .cta-card h2 em { color: var(--pop); font-style: italic; }
+  .cta-card p { max-width: 540px; margin: 0 auto 24px; }
+  .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+</style>

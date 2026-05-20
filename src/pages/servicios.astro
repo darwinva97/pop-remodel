@@ -1,0 +1,395 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const services = [
+  {
+    id: 'cocina',
+    emoji: '🍳',
+    title: 'Cocina total',
+    tagline: 'Tu Pinterest pero en la vida real.',
+    price: 'desde S/. 9,800',
+    time: '21 dias',
+    color: '#ff9bb9',
+    bg: '#fff0f6',
+    includes: [
+      'Diseño 3D y mood board',
+      'Muebles a medida (melamina premium)',
+      'Tablero de cuarzo o porcelanato',
+      'Grifo, lavadero y campana',
+      'Iluminacion LED bajo muebles',
+      'Pintura y enchape decorativo',
+    ],
+  },
+  {
+    id: 'bano',
+    emoji: '🛁',
+    title: 'Baño spa',
+    tagline: 'Para empezar el dia como diosa.',
+    price: 'desde S/. 6,200',
+    time: '14 dias',
+    color: '#7dd3c0',
+    bg: '#effaf6',
+    includes: [
+      'Cambio total de porcelanato',
+      'Mueble bajo con lavatorio',
+      'Espejo retroiluminado',
+      'Grifo monomando y ducha lluvia',
+      'Iluminacion calida',
+      'Detalles en madera natural',
+    ],
+  },
+  {
+    id: 'sala',
+    emoji: '🛋️',
+    title: 'Sala lounge',
+    tagline: 'Donde pasan las mejores tardes.',
+    price: 'desde S/. 7,500',
+    time: '18 dias',
+    color: '#c7b8ea',
+    bg: '#f5f1fb',
+    includes: [
+      'Diseño y distribucion personalizada',
+      'Piso vinilico o laminado SPC',
+      'Pared acentuada (color o textura)',
+      'Mueble TV a medida',
+      'Iluminacion ambiental y puntual',
+      'Asesoria de mobiliario y deco',
+    ],
+  },
+  {
+    id: 'office',
+    emoji: '💻',
+    title: 'Home office',
+    tagline: 'Foco, luz y muy buen mood.',
+    price: 'desde S/. 4,200',
+    time: '10 dias',
+    color: '#fde68a',
+    bg: '#fff8dc',
+    includes: [
+      'Escritorio a medida y repisas',
+      'Tratamiento acustico basico',
+      'Iluminacion para video calls',
+      'Pintura, papel mural o ploteo',
+      'Cableado escondido y orden',
+      'Silla ergonomica (opcional)',
+    ],
+  },
+  {
+    id: 'depa',
+    emoji: '🏠',
+    title: 'Departamento entero',
+    tagline: 'El upgrade completo, llave en mano.',
+    price: 'desde S/. 28,000',
+    time: '40 dias',
+    color: '#ff9bb9',
+    bg: '#ffe5ef',
+    includes: [
+      'Diseño integral y planos',
+      'Demolicion y obra civil',
+      'Pisos, paredes y techos',
+      'Cocina, baño y closets',
+      'Instalaciones electricas/sanitarias',
+      'Limpieza profunda y entrega lista',
+    ],
+  },
+  {
+    id: 'pintura',
+    emoji: '🎨',
+    title: 'Pintura y mood',
+    tagline: 'Cambia todo sin romper nada.',
+    price: 'desde S/. 1,400',
+    time: '4 dias',
+    color: '#c7b8ea',
+    bg: '#f0eafe',
+    includes: [
+      'Asesoria de paleta y mood board',
+      'Pintura latex premium',
+      'Detalles geometricos o murales',
+      'Pintura de molduras y techos',
+      'Cobertura y proteccion total',
+      'Limpieza al terminar',
+    ],
+  },
+];
+---
+<Layout
+  title="Servicios — Pop Remodel"
+  description="Cocinas, baños, salas, home office, departamento entero y pintura. Diseño + obra + acompañamiento para tu primera vivienda."
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="section-eyebrow">Nuestro menu</span>
+      <h1>Servicios pensados para <em>depas reales</em>.</h1>
+      <p class="lead">
+        Trabajamos cuartos pequeños y ambientes completos. Cada presupuesto incluye diseño,
+        materiales, mano de obra y acompañamiento — sin sorpresas. Si quieres, lo pagas a credito.
+      </p>
+      <div class="page-head-stickers" aria-hidden="true">
+        <span class="sticker sticker--yellow">¡Sin sobrecostos!</span>
+        <span class="sticker sticker--teal sticker--rot-pos">Garantia 1 año</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-list">
+    <div class="container">
+      <div class="cards">
+        {services.map((s, idx) => (
+          <article id={s.id} class="svc-card" style={`--bg:${s.bg}; --accent:${s.color}; --i:${idx}`}>
+            <div class="svc-top">
+              <span class="svc-emoji" aria-hidden="true">{s.emoji}</span>
+              <span class="svc-price">{s.price}</span>
+            </div>
+            <h2 class="svc-title">{s.title}</h2>
+            <p class="svc-tagline">{s.tagline}</p>
+            <div class="svc-meta">
+              <span class="meta-pill"><span aria-hidden="true">⏱️</span> {s.time}</span>
+              <span class="meta-pill meta-pill--accent">Credito 24 m</span>
+            </div>
+            <p class="svc-incl-title">Incluye</p>
+            <ul class="svc-list">
+              {s.includes.map((i) => <li>{i}</li>)}
+            </ul>
+            <a href="/contacto" class="svc-cta">Cotizar este servicio →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="container">
+      <span class="section-eyebrow">Como trabajamos</span>
+      <h2>4 pasos y tu depa esta listo.</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-n">01</span>
+          <h3>Conversamos</h3>
+          <p>Visita gratis, medimos y entendemos tu estilo de vida.</p>
+        </div>
+        <div class="step">
+          <span class="step-n">02</span>
+          <h3>Mood + plano</h3>
+          <p>En 5 dias te enviamos diseño 3D y presupuesto cerrado.</p>
+        </div>
+        <div class="step">
+          <span class="step-n">03</span>
+          <h3>Manos a la obra</h3>
+          <p>Equipo propio, materiales seleccionados y reportes diarios.</p>
+        </div>
+        <div class="step">
+          <span class="step-n">04</span>
+          <h3>Entrega + garantia</h3>
+          <p>Te entregamos limpio y con garantia escrita de 1 año.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-row">
+    <div class="container">
+      <div class="cta-card">
+        <div>
+          <span class="sticker sticker--rot-strong">¿Pagas a credito?</span>
+          <h2>Eligen los servicios, nosotros te armamos el plan.</h2>
+          <p>Hasta 24 cuotas con aprobacion en 48h. Sin papelitos eternos.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="/financiamiento" class="btn btn-primary">Ver planes</a>
+          <a href="/contacto" class="btn btn-ghost">Hablar con asesor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head { padding-top: 64px; padding-bottom: 24px; }
+  .page-head h1 em { color: var(--pop); font-style: italic; }
+  .page-head .lead {
+    font-size: 1.15rem;
+    max-width: 640px;
+  }
+  .page-head-stickers {
+    display: flex;
+    gap: 14px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+  }
+  .svc-card {
+    background: var(--bg);
+    border-radius: var(--radius-card-lg);
+    padding: 30px;
+    box-shadow: var(--shadow-soft);
+    border: 2px solid transparent;
+    transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .svc-card::before {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    background: var(--accent);
+    border-radius: 50%;
+    top: -100px; right: -80px;
+    opacity: 0.3;
+  }
+  .svc-card > * { position: relative; z-index: 1; }
+  .svc-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 30px 56px -22px rgba(30,41,59,0.22);
+  }
+  .svc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .svc-emoji {
+    font-size: 2.2rem;
+    background: white;
+    padding: 12px;
+    border-radius: 18px;
+    line-height: 1;
+    box-shadow: var(--shadow-soft);
+  }
+  .svc-price {
+    background: var(--navy);
+    color: white;
+    padding: 8px 16px;
+    border-radius: var(--pill);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .svc-title {
+    font-size: 1.6rem;
+    margin: 0 0 6px;
+  }
+  .svc-tagline {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    color: var(--pop-dark);
+    margin: 0 0 16px;
+    line-height: 1.2;
+  }
+  .svc-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .meta-pill {
+    background: white;
+    padding: 6px 14px;
+    border-radius: var(--pill);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .meta-pill--accent { background: var(--accent); color: var(--navy); font-weight: 600; }
+  .svc-incl-title {
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .svc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
+    display: grid;
+    gap: 6px;
+    flex: 1;
+  }
+  .svc-list li {
+    padding-left: 22px;
+    position: relative;
+    font-size: 0.95rem;
+    color: var(--slate);
+  }
+  .svc-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--pop);
+    font-weight: 700;
+  }
+  .svc-cta {
+    display: inline-block;
+    padding: 12px 22px;
+    background: var(--navy);
+    color: white !important;
+    border-radius: var(--pill);
+    font-weight: 600;
+    text-align: center;
+    align-self: flex-start;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .svc-cta:hover {
+    transform: translateY(-2px);
+    background: var(--pop);
+  }
+
+  /* Process */
+  .process h2 { margin-bottom: 36px; max-width: 560px; }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+  }
+  .step {
+    background: white;
+    border-radius: var(--radius-card);
+    padding: 28px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  .step:nth-child(1) { border-top: 6px solid var(--pink); }
+  .step:nth-child(2) { border-top: 6px solid var(--yellow); }
+  .step:nth-child(3) { border-top: 6px solid var(--teal); }
+  .step:nth-child(4) { border-top: 6px solid var(--lavender); }
+  .step-n {
+    font-family: 'Fraunces', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--pop);
+    font-variation-settings: "opsz" 144;
+    display: block;
+    margin-bottom: 10px;
+    line-height: 1;
+  }
+  .step h3 { margin: 0 0 6px; font-size: 1.15rem; }
+  .step p { margin: 0; font-size: 0.95rem; }
+
+  .cta-card {
+    background: linear-gradient(135deg, #fde68a 0%, #ff9bb9 100%);
+    border-radius: var(--radius-card-lg);
+    padding: 44px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+    align-items: center;
+    box-shadow: var(--shadow-soft);
+  }
+  .cta-card h2 { margin: 12px 0 6px; }
+  .cta-card p { color: rgba(30,41,59,0.8); margin: 0; }
+  .cta-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+
+  @media (max-width: 720px) {
+    .cta-card { grid-template-columns: 1fr; padding: 32px 24px; }
+    .cta-actions { justify-content: flex-start; }
+  }
+</style>

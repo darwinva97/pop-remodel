@@ -1,0 +1,341 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const projects = [
+  {
+    name: 'Depa rosa en Surco',
+    type: 'Departamento entero',
+    m2: '68 m²',
+    year: '2025',
+    palette: ['#ff9bb9', '#fde68a', '#fef9f3'],
+    gradient: 'linear-gradient(135deg, #ff9bb9 0%, #fbbcd1 50%, #fde68a 100%)',
+    badge: 'Llave en mano',
+    beforeAfter: true,
+    desc: 'Pareja primeriza, depa de 2 dorms con remodelacion total. Cocina abierta y home office.',
+  },
+  {
+    name: 'Loft amarillo en Barranco',
+    type: 'Sala + cocina',
+    m2: '52 m²',
+    year: '2025',
+    palette: ['#fde68a', '#fef9f3', '#1e293b'],
+    gradient: 'linear-gradient(135deg, #fde68a 0%, #fef0c5 70%, #fff5d6 100%)',
+    badge: 'Bestseller',
+    desc: 'Loft de soltero con cocina pop y muebles modulares. Mood retro-amarillo.',
+  },
+  {
+    name: 'Lavanda en San Isidro',
+    type: 'Dormitorio principal',
+    m2: '24 m²',
+    year: '2024',
+    palette: ['#c7b8ea', '#fef9f3', '#7dd3c0'],
+    gradient: 'linear-gradient(135deg, #c7b8ea 0%, #d9cdf2 60%, #f1eaff 100%)',
+    badge: 'Soft mood',
+    desc: 'Dormitorio principal con cabecera tapizada, closet a medida y vestidor mini.',
+  },
+  {
+    name: 'Cocina menta en Magdalena',
+    type: 'Cocina total',
+    m2: '8 m²',
+    year: '2025',
+    palette: ['#7dd3c0', '#fef9f3', '#ff9bb9'],
+    gradient: 'linear-gradient(135deg, #7dd3c0 0%, #a8e2d4 60%, #defff5 100%)',
+    badge: '21 dias',
+    beforeAfter: true,
+    desc: 'Cocina chiquita pero todo terreno. Muebles verde menta y mesones blancos.',
+  },
+  {
+    name: 'Home office Caveat en Pueblo Libre',
+    type: 'Home office',
+    m2: '6 m²',
+    year: '2024',
+    palette: ['#fde68a', '#1e293b', '#fef9f3'],
+    gradient: 'linear-gradient(135deg, #1e293b 0%, #334155 60%, #475569 100%)',
+    badge: 'Pareja creativa',
+    desc: 'Dos puestos de trabajo y wall art. Para una pareja de creadores de contenido.',
+  },
+  {
+    name: 'Baño spa en Jesus Maria',
+    type: 'Baño completo',
+    m2: '5 m²',
+    year: '2025',
+    palette: ['#c7b8ea', '#fde68a', '#fef9f3'],
+    gradient: 'linear-gradient(135deg, #c7b8ea 0%, #fde68a 100%)',
+    badge: 'Premium',
+    desc: 'Baño con porcelanato terrazo, mueble suspendido y espejo retroiluminado.',
+  },
+  {
+    name: 'Depa coral en La Molina',
+    type: 'Sala + comedor',
+    m2: '34 m²',
+    year: '2024',
+    palette: ['#ff9bb9', '#fde68a', '#fef9f3'],
+    gradient: 'linear-gradient(135deg, #ff9bb9 0%, #ffc4b0 60%, #fde68a 100%)',
+    badge: 'Familiar',
+    desc: 'Familia de 4. Sala con mueble TV y comedor de 6 sillas. Pisos vinilicos.',
+  },
+  {
+    name: 'Mini loft teal en Lince',
+    type: 'Departamento entero',
+    m2: '38 m²',
+    year: '2025',
+    palette: ['#7dd3c0', '#c7b8ea', '#fde68a'],
+    gradient: 'linear-gradient(135deg, #7dd3c0 0%, #b9e4d8 60%, #c7b8ea 100%)',
+    badge: 'Compacto',
+    desc: 'Primer depa, 38 m² aprovechados al maximo. Cama murphy y cocina lineal.',
+  },
+];
+---
+<Layout
+  title="Proyectos — Pop Remodel"
+  description="Galeria de remodelaciones recientes: depas, cocinas, baños y oficinas en Lima. Mira como transformamos primeras viviendas."
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="section-eyebrow">Galeria</span>
+      <h1>Depas reales con <em>nueva vida</em>.</h1>
+      <p class="lead">
+        Un poco de lo que hemos hecho ultimamente — desde un baño chiquito hasta un depa entero.
+        Cada proyecto con su personalidad, su paleta y su historia.
+      </p>
+      <div class="filters" role="list" aria-label="Filtros">
+        <span class="filter-chip is-active">Todos</span>
+        <span class="filter-chip">Depa entero</span>
+        <span class="filter-chip">Cocina</span>
+        <span class="filter-chip">Baño</span>
+        <span class="filter-chip">Home office</span>
+        <span class="filter-chip">Dormitorio</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects">
+    <div class="container">
+      <div class="grid">
+        {projects.map((p, idx) => (
+          <article class="proj" style={`--grad:${p.gradient}; --i:${idx}`}>
+            <div class="proj-img">
+              {p.beforeAfter ? (
+                <div class="ba">
+                  <div class="ba-half ba-before">
+                    <div class="ba-fill" style="background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);"></div>
+                    <span class="ba-label">Antes</span>
+                  </div>
+                  <div class="ba-half ba-after">
+                    <div class="ba-fill" style={`background:${p.gradient}`}></div>
+                    <span class="ba-label ba-label--after">Despues</span>
+                  </div>
+                </div>
+              ) : (
+                <div class="proj-grad" style={`background:${p.gradient}`}>
+                  <div class="proj-shape proj-shape-1" style={`background:${p.palette[0]}`}></div>
+                  <div class="proj-shape proj-shape-2" style={`background:${p.palette[1]}`}></div>
+                  <div class="proj-shape proj-shape-3" style={`background:${p.palette[2]}`}></div>
+                </div>
+              )}
+              <span class="proj-badge">{p.badge}</span>
+            </div>
+            <div class="proj-body">
+              <h3>{p.name}</h3>
+              <p class="proj-desc">{p.desc}</p>
+              <div class="proj-meta">
+                <span class="proj-tag">{p.type}</span>
+                <span class="proj-tag proj-tag--ghost">{p.m2}</span>
+                <span class="proj-tag proj-tag--ghost">{p.year}</span>
+              </div>
+              <div class="proj-palette" aria-hidden="true">
+                {p.palette.map((c) => (
+                  <span class="palette-dot" style={`background:${c}`}></span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="proj-cta">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-art" aria-hidden="true">
+          <span class="sticker sticker--rot-strong">¡El tuyo aqui!</span>
+        </div>
+        <div>
+          <h2>¿Quieres ver tu depa en esta galeria?</h2>
+          <p>Mandanos fotos y medidas. Te respondemos con ideas y presupuesto en 5 dias.</p>
+          <a href="/contacto" class="btn btn-primary">Empezar mi proyecto</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head { padding-top: 64px; padding-bottom: 24px; }
+  .page-head h1 em { color: var(--pop); font-style: italic; }
+  .page-head .lead { font-size: 1.15rem; max-width: 620px; }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .filter-chip {
+    padding: 8px 18px;
+    background: white;
+    border-radius: var(--pill);
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--slate);
+    box-shadow: var(--shadow-soft);
+    border: 2px solid transparent;
+    cursor: default;
+  }
+  .filter-chip.is-active {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+  }
+  .proj {
+    background: white;
+    border-radius: var(--radius-card-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .proj:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px -22px rgba(30,41,59,0.25);
+  }
+  .proj-img {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+  .proj-grad {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+  .proj-shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.7;
+    filter: blur(10px);
+  }
+  .proj-shape-1 { width: 60%; height: 60%; bottom: -20%; left: -10%; }
+  .proj-shape-2 { width: 40%; height: 40%; top: 10%; right: 6%; }
+  .proj-shape-3 { width: 30%; height: 30%; bottom: 18%; right: 18%; opacity: 0.5; }
+  .proj-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: white;
+    padding: 6px 14px;
+    border-radius: var(--pill);
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--navy);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Before/after */
+  .ba {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100%;
+    gap: 4px;
+    background: white;
+    padding: 4px;
+  }
+  .ba-half {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .ba-fill { width: 100%; height: 100%; }
+  .ba-before .ba-fill { filter: grayscale(20%) saturate(80%); }
+  .ba-label {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: var(--navy);
+    color: white;
+    padding: 4px 12px;
+    border-radius: var(--pill);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .ba-label--after { background: var(--pop); }
+
+  .proj-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .proj-body h3 { margin: 0 0 6px; font-size: 1.3rem; }
+  .proj-desc {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+    color: var(--slate);
+    flex: 1;
+  }
+  .proj-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .proj-tag {
+    background: var(--navy);
+    color: white;
+    padding: 5px 12px;
+    border-radius: var(--pill);
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+  .proj-tag--ghost {
+    background: #f1f5f9;
+    color: var(--slate);
+  }
+  .proj-palette {
+    display: flex;
+    gap: 6px;
+  }
+  .palette-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  .cta-card {
+    background: linear-gradient(135deg, #c7b8ea 0%, #ff9bb9 100%);
+    border-radius: var(--radius-card-lg);
+    padding: 44px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 32px;
+    align-items: center;
+    box-shadow: var(--shadow-pop);
+  }
+  .cta-card h2 { color: var(--navy); margin-top: 0; }
+  .cta-card p { color: rgba(30,41,59,0.85); }
+  .cta-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    background: rgba(255,255,255,0.4);
+    border-radius: var(--radius-card);
+    border: 2px dashed white;
+  }
+  @media (max-width: 720px) {
+    .cta-card { grid-template-columns: 1fr; padding: 32px 24px; }
+  }
+</style>
